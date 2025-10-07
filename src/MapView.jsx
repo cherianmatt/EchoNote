@@ -1,4 +1,3 @@
-// src/MapView.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -294,7 +293,7 @@ export default function MapView() {
         {groupedMarkers.map((group, idx) => {
           const [lat, lng] = group[0];
           const distance = getDistance(position[0], position[1], lat, lng);
-          const isNearby = distance <= 50; // User must be within 50m to play
+          const isNearby = distance <= 20; // User must be within 20m to play
           
           return (
             <Marker key={idx} position={[lat, lng]} icon={audioIcon}>
