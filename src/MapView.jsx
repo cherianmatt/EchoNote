@@ -1,3 +1,4 @@
+// src/MapView.jsx
 import React, { useState, useEffect, useRef } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
@@ -76,7 +77,8 @@ function groupMarkersByRadius(markers, radius = 50) {
 }
 
 export default function MapView() {
-  const [position, setPosition] = useState([51.505, -0.09]);
+  // Set to a fake location for testing (e.g., Times Square, NYC)
+  const [position, setPosition] = useState([40.7228, -73.9921]);
   const [recording, setRecording] = useState(false);
   const [audioURL, setAudioURL] = useState(null);
   const [markers, setMarkers] = useState([]);
@@ -86,8 +88,10 @@ export default function MapView() {
   const audioChunksRef = useRef([]);
   const timerRef = useRef(null);
 
-  // Track user location
+  // Track user location (DISABLED FOR TESTING)
   useEffect(() => {
+    // Comment out geolocation for testing
+    /*
     // First get current position immediately
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -124,6 +128,8 @@ export default function MapView() {
     } else {
       alert("Geolocation is not supported by your browser");
     }
+    */
+    console.log("Using fake location for testing:", position);
   }, []);
 
   // Load markers from Supabase
@@ -293,7 +299,7 @@ export default function MapView() {
         {groupedMarkers.map((group, idx) => {
           const [lat, lng] = group[0];
           const distance = getDistance(position[0], position[1], lat, lng);
-          const isNearby = distance <= 20; // User must be within 20m to play
+          const isNearby = distance <= 50; // User must be within 50m to play
           
           return (
             <Marker key={idx} position={[lat, lng]} icon={audioIcon}>
